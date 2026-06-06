@@ -1,0 +1,12 @@
+# Python 虚拟环境
+venv/
+.env
+
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

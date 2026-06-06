@@ -8,6 +8,7 @@ import copy
 import importlib
 import sys
 from io import BytesIO
+from typing import Optional
 
 import streamlit as st
 from docx import Document
@@ -614,13 +615,13 @@ def main() -> None:
 
     st.title("📄 论文格式自动修改工具")
     st.markdown(
-        "上传 Word 或 PDF 论文，为各内容组件设定格式，系统自动识别结构并批量修改，"
+        "上传 Word 论文，为各内容组件设定格式，系统自动识别结构并批量修改，"
         "生成可下载的新 `.docx` 文件。"
     )
 
     uploaded = st.file_uploader(
-        "上传论文（.docx / .pdf）",
-        type=["docx", "pdf"],
+        "上传论文（.docx）",
+        type=["docx"],
     )
 
     if uploaded is not None:
