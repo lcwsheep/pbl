@@ -10,6 +10,7 @@ PRESET_LABELS: dict[str, str] = {
     "hei_xiao_bold_center": "黑体小二 加粗 居中",
     "times_12_1.5": "Times New Roman 12pt 1.5倍行距",
     "song_xiao_1.5_left": "宋体小四 1.5倍行距 左对齐",
+    "page_number_default": "页码默认",
     "custom": "自定义（手动微调）",
 }
 
@@ -18,6 +19,7 @@ DEFAULT_PRESETS: dict[ComponentType, str] = {
 }
 DEFAULT_PRESETS[ComponentType.TOC] = "hei_san_bold_center"
 DEFAULT_PRESETS[ComponentType.TOC_PAGE] = "song_xiao_1.5_left"
+DEFAULT_PRESETS[ComponentType.PAGE_NUMBER] = "page_number_default"
 
 PRESET_SPECS: dict[str, FormatSpec] = {
     "song_xiao_1.5": FormatSpec(
@@ -89,6 +91,15 @@ PRESET_SPECS: dict[str, FormatSpec] = {
         font_name_ascii="Times New Roman",
         font_size_pt=12,
         line_spacing=1.5,
+        bold=False,
+        alignment="center",
+        first_line_indent_chars=0,
+    ),
+    "page_number_default": FormatSpec(
+        font_name="宋体",
+        font_size_pt=9.0,           # 小五
+        line_spacing=20.0,
+        line_spacing_rule="exact",  # 固定值(磅)
         bold=False,
         alignment="center",
         first_line_indent_chars=0,

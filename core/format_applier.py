@@ -234,7 +234,11 @@ def _handle_toc(
             if i < len(doc.paragraphs):
                 _delete_paragraph(doc.paragraphs[i])
         notices.append("已删除原有目录页内容，并生成新目录。")
-        insert_pos = chapter_para._element if chapter_idx is not None and chapter_idx < len(paragraphs) else None
+        if chapter_idx is not None and chapter_idx < len(paragraphs):
+            chapter_para = doc.paragraphs[chapter_idx]
+            insert_pos = chapter_para._element
+        else:
+            insert_pos = None
     else:
         # No TOC → insert before first chapter
         if chapter_idx is not None:
